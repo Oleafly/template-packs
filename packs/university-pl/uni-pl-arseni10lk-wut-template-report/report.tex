@@ -1,0 +1,148 @@
+% !TeX program = pdflatex
+% !BIB program = biber
+%-----------------------------------------------------------------
+%  Course report template (one student or a group)
+%  Warsaw University of Technology, all faculties
+%  --
+%  Based on WUT-Thesis, copyleft by Artur M. Brodzki & Piotr Woźniak
+%  https://github.com/ArturB/WUT-Thesis
+%  Modified by Arseni Lysak, 2026. Licensed under GPL-3.0.
+%-----------------------------------------------------------------
+
+\documentclass[
+    bindingoffset=5mm,  % Binding offset
+    footnoteindent=3mm, % Footnote indent
+    hyphenation=true    % Hyphenation turn on/off
+]{src/wut-thesis}
+
+\graphicspath{{img/}}            % Folder with figures
+\addbibresource{references.bib} % Bibliography file
+
+%-----------------------------------------------------------------
+% Extra packages. The class already loads amsmath, amssymb,
+% graphicx, listings, multirow, url, hyperref and biblatex.
+%-----------------------------------------------------------------
+\usepackage{ellipsis}
+\usepackage{xcolor}
+\usepackage{subcaption}             % Sub-figures
+\usepackage{float}                  % [H] float placement
+\usepackage{booktabs}               % \toprule, \midrule, \bottomrule
+\usepackage{siunitx}                % Units: \SI{10}{\meter\per\second}
+\usepackage{pdflscape}              % Landscape pages
+\usepackage[section]{placeins}      % Keep floats inside their section
+\usepackage[numbered,framed]{matlab-prettifier} % MATLAB listings
+\lstset{
+	inputencoding=utf8,
+	extendedchars=true,
+	literate={θ}{{$\theta$}}1       % Allow θ in MATLAB code
+}
+% Style for other code: \begin{lstlisting}[style=code, language=Python]
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\lstdefinestyle{code}{
+	basicstyle=\ttfamily\footnotesize,
+	keywordstyle=\color{blue},
+	commentstyle=\color{codegreen},
+	stringstyle=\color{codepurple},
+	numbers=left,
+	numberstyle=\tiny\color{codegray},
+	breaklines=true,
+	showstringspaces=false,
+	tabsize=4
+}
+% Optional: nicer highlighting with minted, needs Python (see README)
+% \usepackage{minted}
+% \setminted{breaklines=true}
+
+\emergencystretch=3em
+\setcounter{tocdepth}{2}
+
+%-----------------------------------------------------------------
+% Title page
+%-----------------------------------------------------------------
+\faculty{WMEiL} % Symbol of your faculty, see the list in the README
+\langeng     % \langeng or \langpol
+
+\institute{Aeronautics and Applied Mechanics} % Printed as "Institute of ..."
+% \department{Chair of ...}                  % Instead of \institute, printed as it is
+\worktype{Project Report}                    % Type of work, large and bold
+\fieldofstudy{Course name}                   % Free-text line under the type of work
+\title{Title of the Report}
+\author{                                     % One line per author, delete the extra lines if you work alone
+	Name Surname 123456 \\
+	Name Surname 123457 \\
+	Name Surname 123458
+}
+\supervisor{Supervisor's name}               % Printed under "Project supervisor:"
+\date{\the\year}
+
+\begin{document}
+	\maketitle
+	\newpage
+
+	\tableofcontents
+	\newpage
+
+	\section{Introduction}
+
+	What is modelled or measured, and why.
+	Cite sources with \verb|\cite|, e.g.~\cite{lamport1994latex, wutthesis}.
+
+	\section{Assumptions}
+
+	\begin{itemize}
+		\item First simplifying assumption.
+		\item Second simplifying assumption.
+	\end{itemize}
+
+	\section{Model description}
+
+	Parameters are easiest to read in a table, see Table~\ref{tab:parameters}.
+
+	\begin{table}[htbp]
+		\centering
+		\caption{Example parameters.}
+		\label{tab:parameters}
+		\begin{tabular}{l c S[table-format=2.2] l}
+			\toprule
+			\textbf{Parameter} & \textbf{Symbol} & {\textbf{Value}} & \textbf{Unit} \\
+			\midrule
+			Length   & $L$ & 18.90 & \si{\meter} \\
+			Wingspan & $b$ & 13.56 & \si{\meter} \\
+			\bottomrule
+		\end{tabular}
+	\end{table}
+
+	MATLAB code is typeset with \texttt{matlab-prettifier}, as in Listing~\ref{lst:matlab}:
+	\begin{lstlisting}[style=Matlab-editor, caption={MATLAB script that produces Figure~\ref{fig:example}}, label={lst:matlab}]
+days = linspace(30, 0, 300);        % days until deadline
+planned = 50*ones(size(days));      % steady work, as planned
+actual = 5 + 95*exp(-days/1.5);     % what really happens
+plot(days, planned, '--', days, actual, 'LineWidth', 1.5)
+set(gca, 'XDir', 'reverse'), grid on, ylim([0 110])
+xlabel('Days until deadline'), ylabel('Productivity [%]')
+title('Productivity during the intermediate project')
+legend('Planned', 'Actual', 'Location', 'northwest')
+text(24, 12, 'procrastination'), text(5, 90, 'panic \rightarrow')
+	\end{lstlisting}
+
+	\section{Results}
+
+	Figure~\ref{fig:example} shows the output of Listing~\ref{lst:matlab}.
+	Put your images in the \texttt{img} folder.
+
+	\begin{figure}[htbp]
+		\centering
+		\includegraphics[width=0.7\textwidth]{example-plot.png}
+		\caption{Productivity of a typical student before the deadline.}
+		\label{fig:example}
+	\end{figure}
+
+	\section{Conclusions}
+
+	Summary of the results.
+
+	\printbibliography
+
+\end{document}
