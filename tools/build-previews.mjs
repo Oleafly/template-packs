@@ -57,8 +57,8 @@ for (const dir of templateDirs()) {
       });
     }
     if (!existsSync(pdf)) throw new Error(`no PDF produced at ${pdf}`);
-    execFileSync("pdftoppm", ["-png", "-f", "1", "-l", "1", "-scale-to-x", "600", "-scale-to-y", "-1", pdf, join(work, "preview")], { stdio: "pipe" });
-    const page = join(work, "preview-1.png");
+    execFileSync("pdftoppm", ["-png", "-f", "1", "-l", "1", "-singlefile", "-scale-to-x", "600", "-scale-to-y", "-1", pdf, join(work, "preview-render")], { stdio: "pipe" });
+    const page = join(work, "preview-render.png");
     if (!existsSync(page)) throw new Error("pdftoppm produced no page image");
     cpSync(page, join(dir, "preview.png"));
     console.log(`OK   ${dir}`);
