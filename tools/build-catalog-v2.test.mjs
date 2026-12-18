@@ -29,6 +29,7 @@ function fixture() {
     kind: "thesis",
     languages: ["zh"],
     country: "CN",
+    institution: "Tsinghua University",
     remote_files: [
       { path: "fonts/Junicode.ttf", sha256: "a".repeat(64), bytes: 1000, url: `https://mirrors.oleafly.com/template-files/${"a".repeat(64)}.ttf` },
       { path: "../escape.ttf", sha256: "b".repeat(64), bytes: 5, url: `https://mirrors.oleafly.com/template-files/${"b".repeat(64)}.ttf` },
@@ -41,6 +42,12 @@ function fixture() {
   write(join(thesis, ".DS_Store"), "junk");
   write(join(root, "previews", "typst-thesis", "github-a-thesis", "thumb.webp"), "t");
   write(join(root, "previews", "typst-thesis", "github-a-thesis", "page-1.webp"), "p");
+  write(join(root, "universities", "index.json"), {
+    entries: [
+      { pack: "typst-thesis", template: "github-a-thesis", university: "Tsinghua University", university_local: "清华大学" },
+      { pack: "typst-thesis", template: "not-in-the-pack", university: "Elsewhere", university_local: "别处" },
+    ],
+  });
   return root;
 }
 
@@ -89,6 +96,18 @@ test("the catalog lists packs with counts and covers, and each index lists every
     assert.deepEqual(template.credit, { url: "https://github.com/a/thesis", author: "a" });
     assert.deepEqual([template.kind, template.languages, template.country], ["thesis", ["zh"], "CN"]);
     assert.equal(indexes["open-cv"].templates[0].thumb_url, undefined);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test("a pack lists the institutions of its templates, in English and in the local name", () => {
+  const root = fixture();
+  try {
+    const { catalog } = buildCatalog(root, "https://cdn.test");
+    const [cv, typst] = catalog.packs;
+    assert.deepEqual(typst.institutions, ["Tsinghua University", "清华大学"]);
+    assert.equal("institutions" in cv, false);
   } finally {
     rmSync(root, { recursive: true, force: true });
   }

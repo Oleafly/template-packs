@@ -89,20 +89,32 @@ export function packMeta(root) {
   return meta;
 }
 
+export function localInstitutionNames(root) {
+  const names = new Map();
+  for (const entry of readJson(join(root, "universities", "index.json"), {}).entries ?? []) {
+    if (entry.pack && entry.template && entry.university_local) names.set(`${entry.pack}/${entry.template}`, entry.university_local);
+  }
+  return names;
+}
+
 export function buildCatalog(root = ROOT, base = BASE) {
   const meta = packMeta(root);
+  const localNames = localInstitutionNames(root);
   const packs = [];
   const indexes = {};
   for (const pack of readdirSync(join(root, "packs")).sort()) {
     const packDir = join(root, "packs", pack);
     if (!statSync(packDir).isDirectory()) continue;
-    const templates = readdirSync(packDir)
+    const folders = readdirSync(packDir)
       .sort()
-      .filter((template) => existsSync(join(packDir, template, "template.json")))
-      .map((template) => templateEntry({ root, pack, template, base }));
+      .filter((template) => existsSync(join(packDir, template, "template.json")));
+    const templates = folders.map((template) => templateEntry({ root, pack, template, base }));
     if (templates.length === 0) continue;
     const info = meta[pack] ?? { label: pack, description: "", category: "", group: "curated" };
     const licenses = new Set(templates.map((template) => template.license.spdx ?? "Unlicensed"));
+    const institutions = new Set(
+      folders.flatMap((folder, index) => [templates[index].institution, localNames.get(`${pack}/${folder}`)]).filter(Boolean),
+    );
     packs.push({
       id: pack,
       label: info.label,
@@ -114,6 +126,7 @@ export function buildCatalog(root = ROOT, base = BASE) {
       license_summary: [...licenses].sort().join(", "),
       index_url: `${base}/indexes/${encodePath(pack)}.json`,
       covers: templates.filter((template) => template.thumb_url).slice(0, COVERS).map((template) => template.thumb_url),
+      ...(institutions.size > 0 ? { institutions: [...institutions].sort() } : {}),
     });
     indexes[pack] = { version: 2, id: pack, templates };
   }

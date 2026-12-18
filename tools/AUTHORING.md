@@ -51,6 +51,9 @@ are still supported.
 
 After compiling new templates, run `node gen-catalog.mjs` and
 `node tools/build-template-index.mjs` to update the downloads and indexes.
+Then run `node tools/build-catalog-v2.mjs`. For university templates, run
+`node tools/universities/build-index.mjs` first, because the catalog lists
+each pack's universities from its index.
 Use `node tools/build-template-index.mjs --refresh-gallery` after the
 website publishes new detail pages. Website links are based on its sitemap,
 so unpublished pages are marked as not listed.
