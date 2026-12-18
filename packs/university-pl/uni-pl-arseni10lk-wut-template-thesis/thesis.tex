@@ -1,0 +1,192 @@
+% !TeX program = pdflatex
+% !BIB program = biber
+%-----------------------------------------------------------------
+%  Bachelor's and Master's thesis template
+%  Warsaw University of Technology, all faculties
+%  --
+%  Based on WUT-Thesis, copyleft by Artur M. Brodzki & Piotr Woźniak
+%  https://github.com/ArturB/WUT-Thesis
+%  Modified by Arseni Lysak, 2026. Licensed under GPL-3.0.
+%-----------------------------------------------------------------
+
+\documentclass[
+    bindingoffset=5mm,  % Binding offset
+    footnoteindent=3mm, % Footnote indent
+    hyphenation=true    % Hyphenation turn on/off
+]{src/wut-thesis}
+
+\graphicspath{{img/}}            % Folder with figures
+\addbibresource{references.bib} % Bibliography file
+
+%-----------------------------------------------------------------
+% Extra packages. The class already loads amsmath, amssymb,
+% graphicx, listings, multirow, url, hyperref and biblatex.
+%-----------------------------------------------------------------
+\usepackage{ellipsis}
+\usepackage{xcolor}
+\usepackage{subcaption}             % Sub-figures
+\usepackage{float}                  % [H] float placement
+\usepackage{booktabs}               % \toprule, \midrule, \bottomrule
+\usepackage{siunitx}                % Units: \SI{10}{\meter\per\second}
+\usepackage{pdflscape}              % Landscape pages
+\usepackage[section]{placeins}      % Keep floats inside their section
+\usepackage[numbered,framed]{matlab-prettifier} % MATLAB listings
+\lstset{
+	inputencoding=utf8,
+	extendedchars=true,
+	literate={θ}{{$\theta$}}1       % Allow θ in MATLAB code
+}
+% Style for other code: \begin{lstlisting}[style=code, language=Python]
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\lstdefinestyle{code}{
+	basicstyle=\ttfamily\footnotesize,
+	keywordstyle=\color{blue},
+	commentstyle=\color{codegreen},
+	stringstyle=\color{codepurple},
+	numbers=left,
+	numberstyle=\tiny\color{codegray},
+	breaklines=true,
+	showstringspaces=false,
+	tabsize=4
+}
+% Optional: nicer highlighting with minted, needs Python (see README)
+% \usepackage{minted}
+% \setminted{breaklines=true}
+
+\emergencystretch=3em
+
+%-----------------------------------------------------------------
+% Title page
+%-----------------------------------------------------------------
+\faculty{WMEiL} % Symbol of your faculty, see the list in the README
+\langeng        % Language of the thesis: \langeng or \langpol
+\bachelorthesis % \bachelorthesis or \masterthesis
+
+% Both titles are needed in either language: one is printed on the title
+% page, the other above the second abstract
+\engtitle{Title of the Thesis in English}
+\poltitle{Tytuł pracy po polsku}
+
+\institute{Aeronautics and Applied Mechanics} % Printed as "Institute of ..."
+% \department{Chair of ...}                  % Instead of \institute, printed as it is
+\fieldofstudy{Aerospace Engineering}
+\specialization{Name of the specialization}   % Delete this line if you have none
+\author{Name Surname}
+\studentid{123456}
+\supervisor{Title/degree, name and surname}
+% \consultant{Title/degree, name and surname} % Optional
+\date{\the\year}
+
+\begin{document}
+	\maketitle
+	\cleardoublepage % Continue on a right-hand page
+
+	% Abstract in the language of the thesis, one page at most
+	\begin{abstract}
+		The problem, the method and the main results in a few sentences.
+
+		\keywords{first keyword, second keyword, third keyword}
+	\end{abstract}
+
+	% Abstract in the other language: Polish for \langeng, English for \langpol
+	\begin{secondabstract}
+		Problem, metoda i najważniejsze wyniki w kilku zdaniach.
+
+		\keywords{pierwsze słowo kluczowe, drugie słowo kluczowe, trzecie słowo kluczowe}
+	\end{secondabstract}
+
+	\cleardoublepage
+	\tableofcontents
+	\cleardoublepage
+	\pagestyle{headings} % Chapter title at the top of the page
+
+	% Each \section is a chapter and starts on a new page. A long chapter can
+	% be kept in its own file and included here with \input{file-name}.
+	\section{Introduction}
+
+	Motivation, the problem and the goal of the thesis.
+	Cite sources with \verb|\cite|, e.g.~\cite{lamport1994latex, wutthesis}.
+
+	\section{Literature review}
+
+	Overview of existing methods and their limitations.
+
+	\section{Methodology}
+
+	\subsection{Equations and units}
+
+	Equations are numbered and referenced with \verb|\eqref|, e.g.~Equation~\eqref{eq:newton}:
+	\begin{equation} \label{eq:newton}
+		\vec{F} = m \vec{a}
+	\end{equation}
+	Units are typeset with \texttt{siunitx}, e.g.~\SI{9.81}{\meter\per\second\squared}.
+
+	\subsection{Code}
+
+	Short pieces of code are typeset with \texttt{listings}, as in Listing~\ref{lst:example}.
+	Longer code belongs in an appendix, such as Appendix~\ref{app:code}.
+	\begin{lstlisting}[style=code, language=Python, caption={Example Python listing}, label={lst:example}]
+def acceleration(force, mass):
+    # Newton's second law
+    return force / mass
+	\end{lstlisting}
+
+	\section{Results}
+
+	Figure~\ref{fig:example} and Table~\ref{tab:example} show how to include figures and tables.
+	Put your images in the \texttt{img} folder.
+
+	\begin{figure}[htbp]
+		\centering
+		\includegraphics[width=0.7\textwidth]{example-plot.png}
+		\caption{Example figure: productivity of a typical student before the deadline.}
+		\label{fig:example}
+	\end{figure}
+
+	\begin{table}[htbp]
+		\centering
+		\caption{Example table.}
+		\label{tab:example}
+		\begin{tabular}{l S[table-format=2.1] S[table-format=2.2]}
+			\toprule
+			\textbf{Case} & {\textbf{Accuracy (\%)}} & {\textbf{Score}} \\
+			\midrule
+			A & 54.2 & 57.72 \\
+			B & 12.0 & 8.50 \\
+			\bottomrule
+		\end{tabular}
+	\end{table}
+
+	\section{Conclusions}
+
+	Summary of the results and directions for future work.
+
+	\cleardoublepage
+	\pagestyle{plain}
+	\printbibliography
+
+	\clearpage
+	\acronymlist % Sort the list alphabetically yourself
+	\acronym{MEiL}{Faculty of Power and Aeronautical Engineering}
+	\acronym{WUT}{Warsaw University of Technology}
+
+	% Lists of figures, tables and appendices. Delete the ones you don't need.
+	\vspace{1cm}
+	\listoffigurestoc
+	\vspace{1cm}
+	\listoftablestoc
+	\vspace{1cm}
+	\listofappendicestoc % Must stay before the first \appendix
+
+	\appendix{Example code} \label{app:code}
+
+	MATLAB code is typeset with \texttt{matlab-prettifier}:
+	\begin{lstlisting}[style=Matlab-editor, caption={Example MATLAB listing}]
+force = 10;             % N
+mass = 2;               % kg
+acceleration = force / mass
+	\end{lstlisting}
+
+\end{document}
