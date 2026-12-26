@@ -41,7 +41,7 @@
 % DEFINIMOS EL ENCABEZADO
 \header{
 \begin{tabular}{l c c c l}
-            \makecell{\includegraphics[height=2.5cm]{logo.png}} &
+            \makecell{\IfFileExists{logo.png}{\includegraphics[height=2.5cm]{logo.png}}{}} &
             \makecell{\textbf{IPEA 215} \\Raúl Scalabrini Ortiz} &
             \makecell{Examen} &
             \makecell{Curso\\1er Año} &
@@ -49,8 +49,7 @@
         \end{tabular}}{}{}
 
 % DEFINIMOS EL PIE
-\rfoot{Página \thepage\ de 
-umpages}
+\rfoot{Página \thepage\ de \numpages}
 
 % DOCUMENTO
 \begin{document}
@@ -77,8 +76,7 @@ umpages}
 \end{questions}
 
 % Geometría para la otra carilla
-
-ewgeometry{
+\newgeometry{
 	hmargin = {1.5cm, 0.5cm},
 	vmargin = {0.5cm, 1cm},
 	%nofoot,			% Elimina el pié
@@ -88,8 +86,7 @@ ewgeometry{
 }% \savegeometry{geometria_1}
 
 \pagestyle{foot}    % El estilo de ésta página sólo constará de pié de página
-\runningfooter{}{}{Página \thepage\ de 
-umpages}
+\runningfooter{}{}{Página \thepage\ de \numpages}
 
 
 %\lipsum[1-5]
