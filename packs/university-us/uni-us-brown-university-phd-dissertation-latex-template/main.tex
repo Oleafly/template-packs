@@ -12,7 +12,12 @@
 
 % capitalize chapter names 
 \makeatletter
-\renewcommand\@chapapp{\textls[40]{\MakeUppercase{\chaptername}}}
+\usepackage{iftex}
+\ifXeTeX % microtype has no letterspacing in XeTeX
+  \renewcommand\@chapapp{\MakeUppercase{\chaptername}}
+\else
+  \renewcommand\@chapapp{\textls[40]{\MakeUppercase{\chaptername}}}
+\fi
 \makeatletter
 \usepackage{indentfirst}
 
