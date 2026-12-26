@@ -73,6 +73,10 @@ to render the first page. Tools are found on `PATH`; `TECTONIC`, `TYPST`,
 and `PANDOC` can override their paths. Existing sidecars under `LOCALEAF_DIR`
 are still supported.
 
+After importing LaTeX templates, run `node tools/lost-newline-commands.mjs`.
+It lists files whose `\n` was turned into a line break, where `\newpage`
+reads `ewpage`. Copy those files again from their source.
+
 After compiling new templates, run `node gen-catalog.mjs` and
 `node tools/build-template-index.mjs` to update the downloads and indexes.
 Then run `node tools/build-catalog-v2.mjs`. For university templates, run

@@ -13,6 +13,7 @@ import {
   statSync,
 } from 'node:fs';
 import { join, basename, dirname } from 'node:path';
+import { damagedLatexFiles } from '../tools/lost-newline-commands.mjs';
 
 const DATASET = process.env.DATASET_ROOT;
 if (!DATASET) {
@@ -110,6 +111,7 @@ function main() {
   let added = 0;
   let skipped = 0;
   const byPack = {};
+  const damaged = [];
 
   // Existing template ids under packs
   const existing = new Set();
@@ -172,6 +174,14 @@ function main() {
         continue;
       }
       mainDoc = files[0];
+    }
+
+    // The dataset holds copies whose \n became a line break, so \newpage reads "ewpage".
+    const damagedFiles = damagedLatexFiles(srcDir).map(({ file }) => file);
+    if (damagedFiles.length) {
+      damaged.push({ id: entry.id, files: damagedFiles });
+      skipped++;
+      continue;
     }
 
     const destDir = join(PACKS, packId, tplId);
@@ -303,7 +313,7 @@ function main() {
     added++;
   }
 
-  console.log(JSON.stringify({ added, skipped, byPack }, null, 2));
+  console.log(JSON.stringify({ added, skipped, byPack, damaged }, null, 2));
 }
 
 main();
