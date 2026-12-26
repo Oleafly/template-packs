@@ -79,8 +79,8 @@
 \newcommand{\hei}{\CJKfamily{hei}}      % 黑体
 
 \setmainfont{Times New Roman}
-\setsansfont[BoldFont={Courier New Bold}]{Courier New}
-\setmonofont[BoldFont={Arial:style=Bold}]{Arial}
+\setsansfont{Courier New}
+\setmonofont{Arial}
 
 
 

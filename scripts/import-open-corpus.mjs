@@ -218,7 +218,7 @@ function main() {
       sourceMeta.source_url ||
       null;
     const format = entry.format;
-    const engine = format === 'typst' ? 'typst' : 'pdflatex';
+    const engine = format === 'typst' ? 'typst' : 'xetex';
     const name =
       sourceMeta.title ||
       sourceMeta.extra?.title ||

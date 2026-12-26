@@ -187,7 +187,7 @@
 \usepackage{fontspec} %用电脑上自带的字体
 
 \RequirePackage{float}%控制图片位置 参数H
-\RequirePackage[T1]{fontenc}
+\setmainfont{texgyretermes}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
 
 \RequirePackage{booktabs}
 \RequirePackage{harpoon}

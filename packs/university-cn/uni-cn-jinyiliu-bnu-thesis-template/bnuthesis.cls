@@ -130,7 +130,7 @@
 	\setCJKfamilyfont{kai}[Path=fonts/]{simkai.ttf}
 	\setCJKfamilyfont{fs}[Path=fonts/]{simfang.ttf}
 	\setCJKfamilyfont{li}[Path=fonts/]{simli.ttf}
-	\setCJKfamilyfont{you}[Path=fonts/]{simyou.ttf}
+	\setCJKfamilyfont{you}[Path=fonts/]{simyou.TTF}
 	
 	
 	\setmainfont{Times New Roman}
