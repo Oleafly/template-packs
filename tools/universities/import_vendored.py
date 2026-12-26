@@ -57,7 +57,7 @@ def manifests(entry, result, order):
     elif builtin:
         engine, requires = "xetex", {"packages": [], "fonts": [], "engine": "tectonic"}
     else:
-        engine, requires = "latexmk", {"packages": [], "fonts": [], "engine": "latexmk", "tex_flavor": entry["engine"]}
+        engine, requires = "latexmk", {"packages": [], "fonts": [], "engine": "latexmk"}
     author = entry["credit_url"].rstrip("/").split("/")[3] if host_name(entry["credit_url"]) in ("GitHub", "GitLab") else None
     manifest = {
         "id": result["template"],
@@ -66,15 +66,17 @@ def manifests(entry, result, order):
         "description": description,
         "main_doc": main,
         "engine": engine,
-        "license": {"spdx": entry.get("license"), "author": author, "url": entry["credit_url"]},
+        "license": {key: value for key, value in (("spdx", entry.get("license")), ("author", author), ("url", entry["credit_url"])) if value},
         "requires": requires,
-        "kind": kind,
+        "document_type": kind,
         "country": entry["country"],
         "institution": university,
         "order": order,
     }
     if not entry.get("license"):
         manifest["license"]["label"] = UNLICENSED
+    if engine == "latexmk":
+        manifest["tex_flavor"] = entry["engine"]
     if entry.get("official") is True:
         manifest["official"] = True
     source = {

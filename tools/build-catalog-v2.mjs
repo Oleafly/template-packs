@@ -2,6 +2,7 @@
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { manifestProblems } from "./manifest-rules.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 export const BASE = "https://raw.githubusercontent.com/Oleafly/template-packs/main";
@@ -54,11 +55,13 @@ export function templateEntry({ root, pack, template, base = BASE }) {
   const manifest = readJson(join(dir, "template.json"));
   const source = readJson(join(dir, "SOURCE.json"), {});
   const files = listFiles(dir);
+  const problems = manifestProblems(manifest, template, files.map((file) => file.path));
+  if (problems.length > 0) throw new Error(`packs/${pack}/${template}/template.json: ${problems.join("; ")}`);
   const previews = join(root, "previews", pack, template);
   const url = (path) => `${base}/${encodePath(path)}`;
   const entry = {
-    id: manifest.id ?? template,
-    name: manifest.name ?? template,
+    id: manifest.id,
+    name: manifest.name,
     description: manifest.description ?? "",
     category: manifest.category ?? "",
     engine: manifest.engine,
@@ -70,10 +73,10 @@ export function templateEntry({ root, pack, template, base = BASE }) {
       ...remoteFiles(manifest).map((file) => ({ name: `${template}/${file.path}`, url: file.url, sha256: file.sha256 })),
     ].sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0)),
   };
-  for (const key of ["kind", "languages", "country", "institution"]) {
-    if (manifest[key] !== undefined && manifest[key] !== null) entry[key] = manifest[key];
+  const described = { ...manifest, kind: manifest.document_type };
+  for (const key of ["kind", "languages", "country", "institution", "tex_flavor"]) {
+    if (described[key] !== undefined && described[key] !== null) entry[key] = described[key];
   }
-  if (manifest.requires?.engine === "latexmk") entry.tex_flavor = manifest.requires.tex_flavor ?? null;
   if (source.source_url) entry.credit = { url: source.source_url, author: source.original_author ?? null };
   if (existsSync(join(previews, "thumb.webp"))) entry.thumb_url = url(`previews/${pack}/${template}/thumb.webp`);
   if (existsSync(join(previews, "page-1.webp"))) entry.preview_url = url(`previews/${pack}/${template}/page-1.webp`);

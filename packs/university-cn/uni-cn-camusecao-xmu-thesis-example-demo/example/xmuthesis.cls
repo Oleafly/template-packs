@@ -174,8 +174,8 @@
 
 \IfXeTeXTF{
 \RequirePackage{unicode-math}
-\setmainfont{Times~New~Roman}  % Times~New~Roman  Source~Serif~Pro
-\setsansfont{Arial}            % Arial  Source~Sans~Pro
+\IfFontExistsTF{Times~New~Roman}{\setmainfont{Times~New~Roman}}{\setmainfont{texgyretermes}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]}  % Times~New~Roman  Source~Serif~Pro
+\IfFontExistsTF{Arial}{\setsansfont{Arial}}{\setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]}            % Arial  Source~Sans~Pro
 
 \unimathsetup{
     math-style = ISO     ,

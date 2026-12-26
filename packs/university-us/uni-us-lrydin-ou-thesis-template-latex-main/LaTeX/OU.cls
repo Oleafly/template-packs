@@ -287,8 +287,8 @@
         Arial not found; using Liberation Sans%
       }%
     }{%
-      \IfFontExistsTF{TeX Gyre Heros}{%
-        \newfontfamily\OU@coverfont{TeX Gyre Heros}[Ligatures=TeX]%
+      \IfFontExistsTF{texgyreheros-regular.otf}{%
+        \newfontfamily\OU@coverfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]%
         \ClassWarningNoLine{OU}{%
           Arial not found; using TeX Gyre Heros%
         }%

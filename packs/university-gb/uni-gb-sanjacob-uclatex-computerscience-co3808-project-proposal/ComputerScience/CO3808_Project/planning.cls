@@ -39,8 +39,8 @@
 \IfFontExistsTF{Times New Roman}{
     \newfontfamily\PageHeaderSerif{Times New Roman}
 }{
-    \IfFontExistsTF{TeX Gyre Termes}{
-        \newfontfamily\PageHeaderSerif{TeX Gyre Termes}
+    \IfFontExistsTF{texgyretermes-regular.otf}{
+        \newfontfamily\PageHeaderSerif{texgyretermes}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
     }{
         \newfontfamily\PageHeaderSerif{cmr10}
     }

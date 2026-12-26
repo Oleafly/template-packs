@@ -60,11 +60,9 @@ export function compileCommands(manifest, work) {
   if (manifest.engine === "markdown") {
     return [{ file: PANDOC, args: [main, "--standalone", "--citeproc", `--pdf-engine=${PANDOC_TECTONIC}`, "--output", pdf], cwd: work, pdf }];
   }
-  const flavor = manifest.requires?.tex_flavor;
-  if (manifest.requires?.engine === "latexmk" && LATEXMK_FLAVORS[flavor]) {
-    return [latexmkCommand(main, work, flavor)];
+  if (manifest.engine === "latexmk") {
+    return [latexmkCommand(main, work, manifest.tex_flavor)];
   }
-  const fallback = LATEXMK_FLAVORS[manifest.engine] ? manifest.engine : "pdflatex";
   return [
     {
       file: TECTONIC,
@@ -72,7 +70,7 @@ export function compileCommands(manifest, work) {
       cwd: dirname(join(work, main)),
       pdf: join(work, main.split("/").pop().replace(/\.tex$/, ".pdf")),
     },
-    latexmkCommand(main, work, fallback),
+    latexmkCommand(main, work, "pdflatex"),
   ];
 }
 

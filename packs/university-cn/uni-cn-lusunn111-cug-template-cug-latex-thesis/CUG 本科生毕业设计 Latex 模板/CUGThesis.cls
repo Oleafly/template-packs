@@ -88,9 +88,6 @@
 
 %\setCJKmainfont[BoldFont=simhei.ttf,ItalicFont=KaiTi]{SimSun}
 \setmainfont[
-    ItalicFont = {Times New Roman Italic},
-    BoldFont = {Times New Roman Bold},
-    BoldItalicFont = {Times New Roman Bold Italic},
     %SmallCapsFont = {Bodoni 72 Smallcaps},
     SmallCapsFeatures={Letters=SmallCaps},
 ]{Times New Roman}
