@@ -1,0 +1,25 @@
+name: Check templates
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Run the tests
+        run: node --test tools/*.test.mjs tools/*/*.test.mjs
+      - name: Check every template and rebuild the catalogs
+        run: node tools/build-catalog-v2.mjs && node gen-catalog.mjs
+      - name: Check that the catalogs and indexes are up to date
+        run: git diff --exit-code --stat -- catalog.json catalog-v2.json indexes

@@ -30,23 +30,19 @@
 
 
 % 英文正文的字体：
-\setmainfont[
-    BoldFont=Times New Roman Bold,
-    ItalicFont=Times New Roman Italic,
-    BoldItalicFont=Times New Roman Bold Italic
-]{Times New Roman}
+\setmainfont{Times New Roman}
 % 英文的 sansfont 主要出现在 section 的标题中 (这里就把 Regular 直接设置为了 TimesNewRoman-Bold):
-\setsansfont[
+\IfFontExistsTF{Times New Roman Bold}{%
+  \setsansfont[
     BoldFont=Times New Roman Bold,
     ItalicFont=Times New Roman Bold Italic,
     BoldItalicFont=Times New Roman Bold Italic
-]{Times New Roman Bold}
+  ]{Times New Roman Bold}%
+}{%
+  \setsansfont{texgyretermes}[Extension=.otf,UprightFont=*-bold,BoldFont=*-bold,ItalicFont=*-bolditalic,BoldItalicFont=*-bolditalic]%
+}
 % 英文的 monofont 主要出现在代码中 (\texttt), 可以根据自己的喜好调整：
-\setmonofont[
-    BoldFont=Times New Roman Bold,
-    ItalicFont=Times New Roman Italic,
-    BoldItalicFont=Times New Roman Bold Italic
-]{Times New Roman}
+\setmonofont{Times New Roman}
 
 
 % 下面是论文相关信息的填写：

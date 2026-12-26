@@ -48,7 +48,7 @@ def template_id(entry):
 
 
 def license_block(spdx, author, url):
-    block = {"spdx": spdx, "author": author, "url": url}
+    block = {key: value for key, value in (("spdx", spdx), ("author", author), ("url", url)) if value}
     if not spdx:
         block["label"] = UNLICENSED
     return block
@@ -80,7 +80,7 @@ def manifests(entry, result, order):
         "engine": "typst",
         "license": license_block(entry.get("license"), author, credit),
         "requires": {"packages": [], "fonts": entry.get("font_packs", []), "engine": "typst"},
-        "kind": kind,
+        "document_type": kind,
         "languages": entry.get("languages", []),
         "order": order,
     }

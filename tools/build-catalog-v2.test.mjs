@@ -17,7 +17,7 @@ function fixture() {
     "typst-thesis": { label: "Typst theses", description: "Theses", category: "Theses & Reports", group: "typst" },
   });
   const cv = join(root, "packs", "open-cv", "plain-cv");
-  write(join(cv, "template.json"), { id: "plain-cv", name: "Plain CV", engine: "pdflatex", main_doc: "cv.tex", license: { spdx: "MIT" } });
+  write(join(cv, "template.json"), { id: "plain-cv", name: "Plain CV", engine: "latexmk", tex_flavor: "lualatex", main_doc: "cv.tex", license: { spdx: "MIT" } });
   write(join(cv, "cv.tex"), "x");
   const thesis = join(root, "packs", "typst-thesis", "github-a-thesis");
   write(join(thesis, "template.json"), {
@@ -25,8 +25,8 @@ function fixture() {
     name: "a/thesis",
     engine: "typst",
     main_doc: "src/main.typ",
-    license: { spdx: null, label: "Unlicensed (no license stated)" },
-    kind: "thesis",
+    license: { label: "Unlicensed (no license stated)" },
+    document_type: "thesis",
     languages: ["zh"],
     country: "CN",
     institution: "Tsinghua University",
@@ -95,7 +95,20 @@ test("the catalog lists packs with counts and covers, and each index lists every
     assert.equal(template.preview_url, "https://cdn.test/previews/typst-thesis/github-a-thesis/page-1.webp");
     assert.deepEqual(template.credit, { url: "https://github.com/a/thesis", author: "a" });
     assert.deepEqual([template.kind, template.languages, template.country], ["thesis", ["zh"], "CN"]);
-    assert.equal(indexes["open-cv"].templates[0].thumb_url, undefined);
+    const [cv] = indexes["open-cv"].templates;
+    assert.equal(cv.thumb_url, undefined);
+    assert.deepEqual([cv.engine, cv.tex_flavor, "kind" in cv], ["latexmk", "lualatex", false]);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test("a template the app would drop is never published", () => {
+  const root = fixture();
+  try {
+    const path = join(root, "packs", "open-cv", "plain-cv", "template.json");
+    write(path, { id: "plain-cv", name: "Plain CV", engine: "pdflatex", main_doc: "cv.tex", kind: "cv", license: { spdx: null } });
+    assert.throws(() => buildCatalog(root, "https://cdn.test"), /packs\/open-cv\/plain-cv\/template\.json: license\.spdx .*; engine .*; kind /);
   } finally {
     rmSync(root, { recursive: true, force: true });
   }
