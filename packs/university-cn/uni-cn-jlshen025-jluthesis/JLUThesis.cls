@@ -36,7 +36,7 @@
 \RequirePackage{gbt7714}
 
 % 字体
-\setmainfont[UprightFont=*,]{Times New Roman}
+\setmainfont{Times New Roman}
 \setCJKfamilyfont{cusong}[Path=fonts/, AutoFakeBold = {2.17}]{SimSun.ttf}
 \renewcommand*{\songti}{\CJKfamily{cusong}}
 % 1.5 倍行距
