@@ -16,7 +16,9 @@ Each template lives at `packs/<pack-id>/<template-id>/` and contains:
   "category": "one of: Journals & Conferences | Theses & Reports | CVs & Resumes | Assignments | Presentations | Posters | Letters | Books | Newsletters | Calendars | Bibliographies | Business | Creative",
   "description": "One sentence, plain language, no em dashes.",
   "main_doc": "main.tex",
-  "engine": "xetex",            // "xetex" for LaTeX, "typst" for Typst, "markdown" for Pandoc
+  "engine": "xetex",            // "xetex" for LaTeX that Tectonic compiles, "latexmk" for LaTeX that needs TeX Live, "typst", "markdown"
+  "tex_flavor": "pdflatex",     // only with "latexmk": "pdflatex" | "xelatex" | "lualatex" | "uplatex" | "platex"
+  "document_type": "thesis",    // optional: what the document is, shown in the template browser
   "ats_profile": null,           // only resumes: "friendly" | "design-forward" | null
   "default_color": "#RRGGBB",   // pick a tasteful accent per template
   "license": { "spdx": "CC0-1.0", "author": "Oleafly", "url": "https://github.com/Oleafly/template-packs" },
@@ -24,6 +26,28 @@ Each template lives at `packs/<pack-id>/<template-id>/` and contains:
   "order": <int, use the range assigned to your pack>
 }
 ```
+
+Oleafly hides a template when it can't read the manifest, so
+`node tools/build-catalog-v2.mjs` stops on any value the app doesn't accept:
+
+- Leave out `description`, `license.spdx` or `license.author` when you don't know
+  it. They can't be `null`.
+- `kind` is for the app and is either `"document"` or `"image"`. A thesis, report
+  or CV goes in `document_type`.
+- `main_doc` is the path inside the folder, without a leading `./`. LaTeX can't
+  compile a file with `&`, `%`, `#`, `$`, `^`, `~`, `\` or braces in its name.
+- `requires.fonts` lists Oleafly font packs, such as `typst-sans`. Fonts that come
+  with TeX Live or Tectonic don't belong there.
+
+Two more things break a template on Linux while it still builds on macOS:
+
+- Linux has no Times New Roman, Arial or SimSun. When a template asks for one by
+  name, add a `.fontspec` file next to the main file, named after the font without
+  its spaces. `TimesNewRoman.fontspec` in
+  `packs/university-us/uni-us-ebruun-princeton-phd-dissertation-template` is one to
+  copy. It uses TeX Gyre Termes when Times New Roman isn't installed.
+- Linux tells `figures/` from `Figures/`, so file names in the source have to match
+  the files exactly.
 
 ## Hard rules
 
